@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=tcpviewx
+GenericName=Network Connection Viewer
+Comment=List TCP and UDP endpoints and the processes that own them
+Comment[el]=Λίστα συνδέσεων TCP και UDP με τις διεργασίες τους
+Exec=tcpviewx
+Icon=tcpviewx
+Terminal=false
+Categories=System;Monitor;
+Keywords=tcp;udp;socket;netstat;port;connection;
