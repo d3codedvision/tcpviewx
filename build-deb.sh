@@ -2,7 +2,7 @@
 # Build dist/tcpviewx_<version>_all.deb
 set -eu
 cd "$(dirname "$0")"
-VERSION=1.0
+VERSION=1.1
 root=$(mktemp -d)
 trap 'rm -rf "$root"' EXIT
 chmod 755 "$root"
@@ -16,6 +16,13 @@ ln -s ../lib/tcpviewx/con.py "$root/usr/bin/tcpvconx"
 install -Dm644 -t "$root/usr/share/applications" data/tcpviewx.desktop
 install -Dm644 -t "$root/usr/share/icons/hicolor/scalable/apps" data/tcpviewx.svg
 
+doc=$root/usr/share/doc/tcpviewx
+install -d "$doc"
+printf '%s\n' "tcpviewx, Copyright (C) 2026 Stavros" \
+    "License: GPL-3.0-only. Full text: /usr/share/common-licenses/GPL-3" \
+    "Source: https://github.com/d3codedvision/tcpviewx" > "$doc/copyright"
+chmod 644 "$doc/copyright"
+
 cat > "$root/DEBIAN/control" <<EOF
 Package: tcpviewx
 Version: $VERSION
@@ -23,7 +30,8 @@ Section: net
 Priority: optional
 Architecture: all
 Depends: python3 (>= 3.10), python3-gi, gir1.2-gtk-3.0, python3-psutil, iproute2, pkexec | policykit-1
-Maintainer: tcpviewx <noreply@localhost>
+Maintainer: Stavros <d3codedvision@users.noreply.github.com>
+Homepage: https://github.com/d3codedvision/tcpviewx
 Description: TCP/UDP endpoint viewer, in the style of Sysinternals TCPView
  Live table of sockets and their processes, with change highlighting,
  CSV export, connection closing and a command line tool (tcpvconx).

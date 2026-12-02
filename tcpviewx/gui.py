@@ -9,7 +9,8 @@ import threading
 import gi
 
 gi.require_version("Gtk", "3.0")
-from gi.repository import GLib, GObject, Gtk
+gi.require_version("Gdk", "3.0")
+from gi.repository import Gdk, GLib, GObject, Gtk
 
 import core
 
@@ -199,7 +200,11 @@ class Window(Gtk.Window):
         item.connect("activate", self.on_close)
         self.menu.append(item)
         self.menu.show_all()
-        self.menu.popup_at_pointer(event)
+        if event:
+            self.menu.popup_at_pointer(event)
+        else:  # keyboard (Shift+F10, Menu key): no pointer to anchor to
+            self.menu.popup_at_widget(
+                self.view, Gdk.Gravity.CENTER, Gdk.Gravity.CENTER, None)
 
     def on_close(self, _widget):
         rows = [r for r in self.selected()
