@@ -144,5 +144,13 @@ def cells(row, name=None):
             return ip, str(port) if port else "*"
         return name(ip), service(port, row.proto) if port else "*"
 
-    return [row.process or "-", str(row.pid or "-"), row.proto, row.state,
-            *addr(row.laddr, row.lport), *addr(row.raddr, row.rport)]
+    values = [row.process or "-", str(row.pid or "-"), row.proto, row.state,
+              *addr(row.laddr, row.lport), *addr(row.raddr, row.rport)]
+    # process and host names are chosen by others: no terminal escape sequences
+    return ["".join(c if c.isprintable() else "?" for c in v) for v in values]
+
+
+def csv_safe(values):
+    """Stop spreadsheets from running cells as formulas ("-" alone is our blank)."""
+    return ["'" + v if v != "-" and v.startswith(("=", "+", "-", "@")) else v
+            for v in values]

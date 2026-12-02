@@ -48,4 +48,12 @@ for family, bind, target in ((socket.AF_INET, "127.0.0.1", "127.0.0.1"),
     for s in (cli, peer, srv):
         s.close()
 
+# hostile process and host names
+bad = a._replace(process="=cmd\x1b[2J\r")
+shown = core.cells(bad, lambda ip: "@evil\n")
+assert shown[0] == "=cmd?[2J?" and shown[4] == "@evil?"
+safe = core.csv_safe(shown + ["-", "+1", "-2"])
+assert safe[0].startswith("'=") and safe[4] == "'@evil?"
+assert safe[-3:] == ["-", "'+1", "'-2"]
+
 print("ok")

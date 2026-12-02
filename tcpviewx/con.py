@@ -33,7 +33,7 @@ def main():
         name = lambda ip: hosts.get(ip, ip)
     table = [core.HEADERS] + [core.cells(r, name) for r in rows]
     if args.c:
-        csv.writer(sys.stdout, lineterminator="\n").writerows(table)
+        csv.writer(sys.stdout, lineterminator="\n").writerows(map(core.csv_safe, table))
     else:
         widths = [max(map(len, col)) for col in zip(*table)]
         for line in table:

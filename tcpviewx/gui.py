@@ -243,7 +243,7 @@ class Window(Gtk.Window):
         if dialog.run() == Gtk.ResponseType.ACCEPT:
             try:
                 with open(dialog.get_filename(), "w", newline="") as f:
-                    csv.writer(f).writerows(table)
+                    csv.writer(f).writerows(map(core.csv_safe, table))
                 self.message.set_text(f"Saved {dialog.get_filename()}")
             except OSError as e:
                 self.message.set_text(str(e))
